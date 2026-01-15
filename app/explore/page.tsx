@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import { ExplorePageClient } from "@/components/explore/explore-page-client"
 
 export const metadata = {
@@ -6,5 +7,9 @@ export const metadata = {
 }
 
 export default function ExplorePage() {
-  return <ExplorePageClient />
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <ExplorePageClient />
+    </Suspense>
+  )
 }
