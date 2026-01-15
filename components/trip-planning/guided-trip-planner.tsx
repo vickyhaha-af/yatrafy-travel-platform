@@ -106,27 +106,33 @@ export function GuidedTripPlanner() {
                 <MapPin className="w-8 h-8 text-primary" />
               </div>
               <h3 className="text-2xl font-semibold mb-2">Where do you want to go?</h3>
-              <p className="text-muted-foreground">Choose your dream destination</p>
+              <p className="text-muted-foreground">Enter your dream destination</p>
             </div>
             
-            <div className="grid grid-cols-2 gap-3">
-              {destinations.map((dest) => (
-                <button
-                  key={dest.name}
-                  onClick={() => updateTripData('destination', dest.name)}
-                  className={`relative rounded-xl overflow-hidden transition-all ${
-                    tripData.destination === dest.name 
-                      ? 'ring-2 ring-primary ring-offset-2 scale-105' 
-                      : 'hover:scale-105'
-                  }`}
-                >
-                  <img src={dest.image} alt={dest.name} className="w-full h-24 object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <div className="absolute bottom-2 left-2 text-white text-sm font-medium">
-                    {dest.emoji} {dest.name}
-                  </div>
-                </button>
-              ))}
+            <div className="space-y-4">
+              <input
+                type="text"
+                placeholder="e.g., Paris, Tokyo, New York..."
+                value={tripData.destination}
+                onChange={(e) => updateTripData('destination', e.target.value)}
+                className="w-full p-4 rounded-xl border border-border bg-secondary/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary text-base"
+              />
+              
+              <div className="mt-4">
+                <p className="text-sm text-muted-foreground mb-3">Popular suggestions:</p>
+                <div className="flex flex-wrap gap-2">
+                  {destinations.map((dest) => (
+                    <button
+                      key={dest.name}
+                      onClick={() => updateTripData('destination', dest.name)}
+                      className="px-3 py-1.5 rounded-full bg-secondary/70 text-secondary-foreground text-xs font-medium hover:bg-secondary transition-colors flex items-center gap-1.5"
+                    >
+                      <span>{dest.emoji}</span>
+                      {dest.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           </motion.div>
         )
